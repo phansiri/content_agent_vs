@@ -1,0 +1,2 @@
+[nat.components]
+content_agent_vs = content_agent_vs.register

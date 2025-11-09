@@ -1,0 +1,28 @@
+# Configuration for Content Creator Agent with Verbalized Sampling
+# This file defines the LLM, tools, and workflow settings
+
+# Custom tools available to the agent
+functions:
+  brand_voice_analyzer:
+    _type: brand_voice_analyzer  # Validates content against brand guidelines
+
+  audience_segmenter:
+    _type: audience_segmenter  # Retrieves audience segments for campaign types
+
+# LLM configuration
+llms:
+  docker_llm:
+    _type: openai
+    base_url: http://localhost:12434/engines/v1  # Docker LLM service endpoint
+    api_key: docker
+    model: hf.co/bartowski/nvidia_nvidia-nemotron-nano-12b-v2-gguf
+    temperature: 0.7  # Higher temperature creates more diversity
+    max_tokens: 4096  # Maximum tokens for response generation
+
+# Workflow configuration
+workflow:
+  _type: content_creator_agent
+  llm_name: docker_llm  # Reference to the LLM defined above
+  tool_names: [brand_voice_analyzer, audience_segmenter]  # Tools available to the agent
+  max_iterations: 10  # Maximum number of agent iterations
+  verbose: true  # Enable verbose logging
